@@ -3,6 +3,8 @@ eval $(/opt/homebrew/bin/brew shellenv)
 export GOPATH=/opt/homebrew/bin/go
 export PATH=/opt/homebrew/bin:$GOPATH/bin:$PATH
 export HISTFILE=~/.bash_history
+# 1Password service account (claude vault, read only). Token lives in macOS Keychain.
+export OP_SERVICE_ACCOUNT_TOKEN=$(security find-generic-password -s op-sa-claude -w 2>/dev/null)
 
 case $- in
     *i*) ;;
